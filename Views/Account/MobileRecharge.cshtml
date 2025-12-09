@@ -1,0 +1,89 @@
+﻿@model MobileRecharge
+
+<div class="container mt-4">
+
+    <div class="card shadow-sm rounded-3">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Mobile Recharge</h4>
+        </div>
+
+        <div class="card-body">
+
+            <form asp-action="MobileRecharge" method="post" class="row g-3">
+
+                <div class="col-md-6">
+                    <label class="form-label">Select Operator</label>
+                    <select class="form-select" asp-for="Operator" required>
+                        <option value="">-- Select Operator --</option>
+                        <option>Airtel</option>
+                        <option>Jio</option>
+                        <option>Vodafone</option>
+                        <option>BSNL</option>
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Phone Number</label>
+                    <input type="tel" class="form-control" asp-for="PhoneNumber" placeholder="Enter 10-digit phone number" required pattern="\d{10}">
+                </div>
+                <input type="hidden" asp-for="Plan" id="selectedPlan" />
+                <div class="col-12">
+                    <label class="form-label">Select Plan</label>
+                    <div class="d-grid gap-3" style="grid-template-columns: repeat(auto-fit,minmax(120px,1fr));">
+                        @foreach (var plan in new[] {
+                        new { Price = "₹99", Desc="5 GB Data\nUnlimited Calls" },
+                        new { Price = "₹299", Desc="15 GB Data\nUnlimited Calls" },
+                        new { Price = "₹499", Desc="30 GB Data\nUnlimited Calls" },
+                        new { Price = "₹799", Desc="50 GB Data\nUnlimited Calls" }
+                        })
+                        {
+                            <div class="plan" onclick="selectPlan(this,'@plan.Price')">
+                                <h5>@plan.Price</h5>
+                                <p style="white-space:pre-line;">@plan.Desc</p>
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                <div class="col-12 text-center">
+                    <button type="submit" class="btn btn-success mt-3 px-4">Recharge Now</button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+<style>
+    .plan {
+        border: 2px solid #ddd;
+        border-radius: 10px;
+        padding: 15px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s;
+        background: #fff;
+    }
+
+        .plan:hover {
+            border-color: #007bff;
+            box-shadow: 0 0 10px rgba(0,0,0,0.15);
+            transform: scale(1.03);
+        }
+
+        .plan.active {
+            border-color: #28a745;
+            background: #eaffea;
+            box-shadow: 0 0 12px rgba(0,150,0,0.3);
+        }
+</style>
+
+<script>
+    function selectPlan(element, price){
+        document.querySelectorAll('.plan').forEach(p => p.classList.remove('active'));
+        element.classList.add('active');
+     document.getElementById('selectedPlan').value = price;
+    }    
+</script>
+            

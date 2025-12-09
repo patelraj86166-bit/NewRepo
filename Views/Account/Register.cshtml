@@ -1,0 +1,75 @@
+﻿@model Users
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-5 col-12 order-1 order-lg-0 d-flex align-items-center justify-content-center">
+            <img src="~/images/Screenshot 2025-11-24 193952.png" alt="Banking Illustration" class="img-fluid" style="max-height: 550px;" />
+        </div>
+        <div class="col-md-6 col-12 order-0 order-lg-1">
+            <div class="p-4 rounded shadow" style="background-color: #f8f9fa; border: 1px solid #dee2e6;">
+            <h3 class="text-center mb-4">User Registration</h3>
+            <form asp-action="Register" method="post">
+                <div class="form-group">
+                    <label asp-for="UserName"></label>
+                    <input asp-for="UserName" class="form-control" />
+                </div>
+                <div class="form-group">
+                    <label asp-for="Email"></label>
+                    <input asp-for="Email" class="form-control" type="email" />
+                </div>
+                <div class="form-group">
+                    <label asp-for="PhoneNumber"></label>
+                    <input asp-for="PhoneNumber" class="form-control" />
+                </div>
+                <div class="form-group">
+                    <label asp-for="DateOfBirth"></label>
+                    <input asp-for="DateOfBirth" class="form-control" type="date" />
+                </div>
+                <div class="form-group">
+                    <label asp-for="AadharOrPAN"></label>
+                    <input asp-for="AadharOrPAN" class="form-control" />
+                </div>
+                <div class="form-group">
+                    <label asp-for="Address"></label>
+                    <input asp-for="Address" class="form-control" />
+                </div>
+                <div class="form-group">
+                    <label asp-for="City"></label>
+                    <input asp-for="City" class="form-control" />
+                </div>
+                <div class="form-group">
+                    <label asp-for="State"></label>
+                    <input asp-for="State" class="form-control" />
+                </div>
+                <div class="form-group">
+                    <label asp-for="Pincode"></label>
+                    <input asp-for="Pincode" class="form-control" />
+                </div>
+                <div class="form-group">
+                    <label asp-for="AccountType"></label>
+                    <select asp-for="AccountType" class="form-control">
+                        <option value="">-- Select Account Type --</option>
+                        <option>Savings</option>
+                        <option>Current</option>
+                        <option>Fixed Deposit</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Password"></label>
+                    <input asp-for="Password" class="form-control" type="password" />
+                </div>
+                <div class="form-group">
+                    <label asp-for="ConfirmPassword"></label>
+                    <input asp-for="ConfirmPassword" class="form-control" type="password" />
+                </div>
+                <div class="form-check mb-3">
+                    <input type="checkbox" class="form-check-input" id="rememberMe">
+                    <label class="form-check-label" for="rememberMe">Remember me</label>
+                </div>
+                <button type="submit" class="btn btn-primary w-100"> Register</button>
+            </form>
+                <a href="/Account/Login">Already have an account? Login</a>
+        </div>
+    </div>
+</div>
+</div>

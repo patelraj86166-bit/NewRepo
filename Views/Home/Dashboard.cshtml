@@ -1,0 +1,220 @@
+﻿@model DashboardViewModel
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+
+<style>
+    .sidebar {
+        width: 260px;
+        background: #1E1F2E;
+        min-height: 100vh;
+        color: white;
+        padding: 25px;
+        position: fixed;
+    }
+
+        .sidebar a {
+            text-decoration: none;
+            color: white;
+            display: block;
+            padding: 10px 0;
+            font-size: 15px;
+            transition: 0.2s;
+        }
+
+            .sidebar a:hover {
+                color: #00E0FF;
+                padding-left: 5px;
+            }
+
+    .profile-img {
+        width: 80px;
+        border-radius: 50%;
+    }
+
+    .main {
+        margin-left: 260px;
+        padding: 30px;
+        background: #F5F7FB;
+        min-height: 100vh;
+    }
+
+    .card-box {
+        border-radius: 12px;
+        padding: 22px;
+    }
+
+    .card-dark {
+        background: #2E41F0;
+        color: white;
+    }
+
+    .card-light {
+        background: white;
+        border: 1px solid #e1e1e1;
+        color: #333;
+    }
+
+    .chart-card {
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 0 12px rgba(0,0,0,0.06);
+    }
+</style>
+
+
+<div class="d-flex">
+
+
+    <div class="sidebar">
+
+        <h4 class="mb-4 fw-bold">My Profile</h4>
+
+        <div class="text-center mb-4">
+            <img src="https://cdn-icons-png.flaticon.com/512/149/149071.png" class="profile-img">
+            <h6 class="mt-2 fw-semibold">@Model.Name</h6>
+            <p style="font-size:13px; opacity:0.8;">@Model.Email</p>
+        </div>
+
+        <hr style="border-color: rgba(255,255,255,0.2);" />
+
+        <ul class="list-unstyled mt-4">
+            <li><a asp-controller="Home" asp-action="Dashboard"><i class="fas fa-home me-2"></i> Dashboard</a></li>
+            <li><a asp-controller="Account" asp-action="MobileRecharge"><i class="fas fa-mobile-alt me-2"></i> Mobile Recharge</a></li>
+            <li><a asp-controller="Account" asp-action="BillPayment"><i class="fas fa-file-invoice me-2"></i> Bill Payment</a></li>
+            <li><a asp-controller="Account" asp-action="Subscription"><i class="fas fa-cube me-2"></i> Subscription</a></li>
+            @* <li><a asp-controller="Account" asp-action="LoanApply"><i class="fas fa-hand-holding-usd me-2"></i>Loan Apply</a></li> *@
+            <li><a asp-controller="Account" asp-action="ProfileSetting"><i class="fas fa-cog me-2"></i> Setting</a></li>
+            <li><a asp-controller="Account" asp-action="Logout" class="fw-bold"><i class="fas fa-sign-out-alt me-2"></i> Logout</a></li>
+   
+        </ul>
+    </div>
+
+    <div class="main">
+
+        <h3 class="fw-bold mb-4">Overview</h3>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="card-box card-dark position-relative shadow-sm">
+                    <h5 class="mb-2">Balance</h5>
+                    <h2 id="balanceText">₹******</h2>
+
+                    <i id="toggleBalance"
+                       class="fas fa-eye position-absolute"
+                       style="top:15px; right:15px; font-size:20px; cursor:pointer;"></i>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <a asp-controller="Home" asp-action="TotalAccounts" class="text-decoration-none">
+                    <div class="card-box card-light shadow-sm">
+                        <h6 class="text-muted mb-1">Total Accounts</h6>
+                        <h2 class="fw-bold">@Model.TotalAccounts</h2>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-md-4">
+                <a asp-controller="Home" asp-action="TodayTransctionList" class="text-decoration-none">
+                    <div class="card-box card-light shadow-sm">
+                        <h6 class="text-muted mb-1">Today Transactions</h6>
+                        <h2 class="fw-bold">@Model.TodayTransactions</h2>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <a asp-controller="Account" asp-action="DepositeAdd" class="btn btn-primary me-2">Deposit</a>
+            <a asp-controller="Account" asp-action="DepositList" class="btn btn-outline-primary me-2">View Deposits</a>
+
+            <a asp-controller="Account" asp-action="WithdrawAdd" class="btn btn-danger me-2">Withdrawal</a>
+            <a asp-controller="Account" asp-action="WithdrawList" class="btn btn-outline-danger me-2">View Withdrawals</a>
+        </div>
+
+        <h5 class="mt-4 fw-semibold">Recent Transactions</h5>
+
+        <table class="table table-striped shadow-sm mt-2">
+            <thead class="table-dark">
+                <tr>
+                    <th>Type</th>
+                    <th>Amount</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var item in Model.RecentTransactions)
+                {
+                    <tr>
+                        <td>@item.Type</td>
+                        <td>₹@item.Amount</td>
+                        <td>@item.Date.ToShortDateString()</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+
+        <div class="row mt-4 g-4">
+
+            <div class="col-md-8">
+                <div class="chart-card shadow-sm">
+                    <canvas id="weeklyChart"></canvas>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="chart-card shadow-sm">
+                    <canvas id="expenseChart"></canvas>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<script>
+    const balanceText = document.getElementById("balanceText");
+    const toggleIcon = document.getElementById("toggleBalance");
+
+    let isHidden = true;
+    const realBalance = "₹@Model.TotalBalance.ToString("N0")";
+
+    toggleIcon.addEventListener("click", function () {
+        if (isHidden) {
+            balanceText.textContent = realBalance;
+            toggleIcon.classList.replace("fa-eye", "fa-eye-slash");
+        } else {
+            balanceText.textContent = "₹******";
+            toggleIcon.classList.replace("fa-eye-slash", "fa-eye");
+        }
+        isHidden = !isHidden;
+    });
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    new Chart(document.getElementById('weeklyChart'), {
+        type: 'bar',
+        data: {
+            labels: @Html.Raw(Json.Serialize(Model.WeeklyLabels)),
+            datasets: [
+                { label: "Deposit", data: @Html.Raw(Json.Serialize(Model.DepositSeries)), backgroundColor: "#2E41F0" },
+                { label: "Withdraw", data: @Html.Raw(Json.Serialize(Model.WithdrawSeries)), backgroundColor: "#FF4E4E" }
+            ]
+        }
+    });
+
+    new Chart(document.getElementById('expenseChart'), {
+        type: 'pie',
+        data: {
+            labels: ["Entertainment", "Investment", "Rent", "Food"],
+            datasets: [{ data: [30, 20, 25, 25] }]
+        }
+    });
+</script>

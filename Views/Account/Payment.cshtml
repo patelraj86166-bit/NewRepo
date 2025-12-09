@@ -1,0 +1,43 @@
+﻿@{
+    ViewData["Title"] = "Payment";
+}
+<div style="
+    max-width:480px;
+    margin:50px auto;
+    padding:30px;
+    text-align:center;
+    border:1px solid #e0e0e0;
+    border-radius:16px;
+    background:#ffffff;
+    box-shadow:0 6px 15px rgba(0,0,0,0.08);">
+
+    <h2 style="font-weight:700; color:#333; margin-bottom:10px;">Scan & Pay</h2>
+
+    <p style="color:#555; margin-bottom:25px; font-size:15px;">
+        Use any UPI app to complete your payment securely
+    </p>
+
+    <img src="~/images/upi_qr.jpeg"
+         width="320" height="320"
+         style="border-radius:14px; border:1px solid #dcdcdc; margin-bottom:25px;" />
+
+    <div style="margin-bottom:25px;">
+        <h3 style="font-size:21px; font-weight:600; color:#444; margin-bottom:5px;">UPI ID</h3>
+        <p style="font-size:18px; font-weight:bold; color:#222; margin-bottom:0;">
+            patelraj86166-1@okhdfcbank
+        </p>
+    </div>
+
+    <hr style="margin-bottom:30px; border-color:#e0e0e0;">
+
+    <a href="@Url.Action("Dashboard","Home")"
+       class="btn btn-primary"
+       style="
+           padding:12px 28px;
+           font-size:16px;
+           border-radius:8px;
+           font-weight:500;
+       ">
+        Back to Dashboard
+    </a>
+</div>

@@ -1,0 +1,44 @@
+﻿@model List<Transaction>
+
+<div class="container mt-4">
+
+    <h3 class="fw-bold mb-4">📅 Today's Transactions</h3>
+
+    <div class="card shadow-sm rounded-3">
+        <div class="card-body p-0">
+
+            <table class="table table-hover mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th style="width: 150px;">Type</th>
+                        <th style="width: 150px;">Amount</th>
+                        <th>Date & Time</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var t in Model)
+                    {
+                        var isCredit = t.Type == "Credit";
+                        var typeColor = isCredit ? "text-success fw-semibold" : "text-danger fw-semibold";
+
+                        <tr>
+                            <td class="@typeColor">@t.Type</td>
+                            <td class="@typeColor">₹@t.Amount</td>
+                            <td>@t.Date.ToString("dd-MM-yyyy hh:mm tt")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+
+</div>
+
+<style>
+    table tbody tr:hover {
+        background-color: #f6f9ff !important;
+        transition: 0.2s ease-in-out;
+    }
+</style>

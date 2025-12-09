@@ -1,0 +1,75 @@
+﻿@model Subscription
+
+<form asp-action="Subscription" method="post" id="subscriptionForm">
+    <input type="hidden" name="PlanName" id="PlanName" />
+    <input type="hidden" name="Price" id="Price" />
+</form>
+
+<div id="subscription" class="container mt-4">
+
+    <h3 class="fw-bold mb-4">Subscription Plans</h3>
+
+    <div class="card shadow-sm rounded-3">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Choose Your Plan</h5>
+        </div>
+
+        <div class="card-body">
+
+            <div class="d-grid gap-4" style="grid-template-columns: repeat(auto-fit,minmax(250px,1fr)); margin-bottom: 30px;">
+
+                @foreach (var plan in new[] {
+                new { Name="Basic", Price="₹199/mo", Color="#000", Features=new[] {"10 GB Data","Unlimited Calls","Email Support","Premium Features ✗"} },
+                new { Name="Pro", Price="₹499/mo", Color="#3b82f6", Features=new[] {"30 GB Data","Unlimited Calls","Phone Support","Premium Features ✓"} },
+                new { Name="Premium", Price="₹799/mo", Color="#000", Features=new[] {"Unlimited Data","Unlimited Calls","Priority Support","All Premium Features ✓"} }
+                })
+                {
+                    <div class="plan p-4 border rounded text-center cursor-pointer"
+                         onclick="selectSubscription(this,'@plan.Name','@plan.Name','@plan.Price')">
+
+                        <h5 style="color:@plan.Color;">@plan.Name</h5>
+                        <div class="fw-bold mb-2">@plan.Price</div>
+
+                        <ul class="list-unstyled text-start small text-muted mb-3">
+                            @foreach (var f in plan.Features)
+                            {
+                                <li>✓ @f</li>
+                            }
+                        </ul>
+
+                        <button class="btn btn-outline-secondary btn-sm">Select</button>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .plan {
+        transition: all 0.3s;
+        cursor: pointer;
+    }
+
+        .plan:hover {
+            transform: scale(1.03);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            border-color: #3b82f6;
+        }
+</style>
+
+<script>
+    function selectSubscription(el, id, name, price) {
+        document.querySelectorAll('.plan').forEach(p => p.classList.remove('active'));
+        el.classList.add('active');
+
+        document.getElementById("PlanName").value = name;
+        document.getElementById("Price").value = price;
+
+        document.getElementById("subscriptionForm").submit();
+    }
+
+    function cancelSubscription() {
+        alert("Subscription cancelled.");
+    }
+</script>

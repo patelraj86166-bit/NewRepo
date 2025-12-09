@@ -1,0 +1,113 @@
+﻿@model BillPayment
+<style>
+   
+    #bill-payment .card {
+        border-radius: 12px;
+        padding: 20px;
+        background: #fff;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        border: 1px solid #e0e0e0;
+    }
+
+    
+    #bill-payment .header h2 {
+        font-size: 22px;
+        font-weight: bold;
+        margin-bottom: 15px;
+    }
+
+   
+    #bill-payment .form-group {
+        margin-bottom: 18px;
+    }
+
+    #bill-payment label {
+        font-weight: 600;
+        margin-bottom: 5px;
+        display: block;
+    }
+
+    #bill-payment select,
+    #bill-payment input {
+        width: 100%;
+        padding: 12px;
+        border: 2px solid #ddd;
+        border-radius: 10px;
+        transition: 0.3s;
+    }
+
+        #bill-payment select:hover,
+        #bill-payment input:hover {
+            border-color: #007bff;
+            box-shadow: 0 0 8px rgba(0,0,0,0.1);
+        }
+
+        #bill-payment select:focus,
+        #bill-payment input:focus {
+            border-color: #28a745;
+            outline: none;
+            box-shadow: 0 0 10px rgba(0, 150, 0, 0.2);
+        }
+
+   
+    #bill-payment .btn-primary {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 10px;
+        background: #007bff;
+        color: #fff;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+        #bill-payment .btn-primary:hover {
+            background: #0056b3;
+            transform: scale(1.02);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+</style>
+<div id="bill-payment" class="content-section">
+    <div class="header">
+        <h2>Bill Payment</h2>
+    </div>
+        <div class="card-header">Pay Your Bills</div>
+      
+        <div class="card-body">
+            <div class="card">
+            <form asp-action="BillPayment" method="post">
+            <div class="form-group">
+                <label>Bill Type</label>
+                <select class="form-select" asp-for="BillType" re>
+                    <option>-- Select Bill Type --</option>
+                    <option>Electricity</option>
+                    <option>Water</option>
+                    <option>Internet</option>
+                    <option>Gas</option>
+                    <option>Telephone</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Consumer/Reference Number</label>
+                    <input type="text" class="form-control" asp-for="ConsumerNumber" placeholder="Enter your consumer number" required>
+                </div>
+
+            <div class="form-group">
+                <label>Amount (₹)</label>
+                    <input type="number" class="form-control" asp-for="Amount" placeholder="Enter amount to pay" required>
+
+            </div>
+
+            <div class="form-group">
+                <label>Due Date</label>
+                    <input type="date" class="form-control" asp-for="DueDate" required>
+            </div>
+
+            <button class="btn-primary" onclick="processRecharge('Bill Payment')">Pay Bill</button>
+            </form>
+        </div>
+    </div>
+</div>
